@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Valentine 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: #fff;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 30px 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 420px;
+      animation: pop 0.8s ease;
+      position: relative;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 15px;
+    }
+
+    p {
+      font-size: 1.15rem;
+      margin: 15px 0 20px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      background: #ff4d6d;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+      margin: 5px;
+    }
+
+    .btn:hover {
+      background: #ff1e4d;
+      transform: scale(1.05);
+    }
+
+    .hidden { display: none; }
+
+    /* Hearts */
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      animation: float 6s linear infinite;
+      font-size: 20px;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh); opacity: 1; }
+      to { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    /* Buttons */
+    #yesBtn, #noBtn {
+      padding: 14px 30px;
+      font-size: 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: #ff4081;
+      color: #fff;
+    }
+
+    #noBtn {
+      background: #fff;
+      color: #ff4081;
+      border: 2px solid #ff4081;
+      position: absolute;
+    }
+
+    /* Image */
+    .love-img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      margin-top: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="audio.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Screen 1 -->
+<div class="card" id="screen1">
+  <h1>
+    Eyy undappaaa 😆<br>
+    Valentine's day ayit gift vendeee <br>
+    Shhhhh i have something to tell you 👀😏
+  </h1>
+  <p>Click to continue</p>
+  <button class="btn" onclick="nextScreen()">Open</button>
+</div>
+
+<!-- Screen 2 -->
+<div class="card hidden" id="screen2">
+  <p>🔐 Is safe in my hands. Can I keep it forever 😏</p>
+  <button class="btn" onclick="finalScreen()">Yes</button>
+  <button class="btn" onclick="finalScreen()">Ofcourse chello</button>
+</div>
+
+<!-- Screen 3 -->
+<div class="card hidden" id="screen3">
+  <h1>💘 Happy Valentine’s Day 💘</h1>
+  <p>
+    Yeahhh!!! I love u ❤️ <br>
+    Miss you vazhee 🥺 <br>
+    Waiting to pinch those cute cheeks soon 😆 <br>
+    Come fast okeyyyy 💞 <br><br>
+    With love <br> Paathu
+  </p>
+  <button class="btn" onclick="goToLast()">One more thing 💌</button>
+</div>
+
+<!-- Screen 4 -->
+<div class="card hidden" id="screen4">
+  <h1>
+    Two cuties are waiting for you with kisses 😆<br><br>
+    Do you want to see them?
+  </h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<!-- Screen 5 (IMAGE PAGE) -->
+<div class="card hidden" id="screen5">
+  <h1>💞 Here they are 💞</h1>
+  <p>Two cuties 😆💖</p>
+  <img src="2cutieai.jpeg" alt="Two Cuties" class="love-img">
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+  const bgm = document.getElementById("bgm");
+
+  function nextScreen() {
+    screen1.classList.add("hidden");
+    screen2.classList.remove("hidden");
+    bgm.play();
+  }
+
+  function finalScreen() {
+    screen2.classList.add("hidden");
+    screen3.classList.remove("hidden");
+    startHearts();
+  }
+
+  function goToLast() {
+    screen3.classList.add("hidden");
+    screen4.classList.remove("hidden");
+  }
+
+  function showImage() {
+    screen4.classList.add("hidden");
+    screen5.classList.remove("hidden");
+  }
+
+  function startHearts() {
+    const container = document.getElementById("hearts");
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+      container.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }, 300);
+  }
+
+  /* No button runs away 😜 */
+  const noBtn = document.getElementById("noBtn");
+  noBtn.addEventListener("mouseover", () => {
+    const card = document.getElementById("screen4");
+    const maxX = card.clientWidth - noBtn.clientWidth;
+    const maxY = card.clientHeight - noBtn.clientHeight;
+    noBtn.style.left = Math.random() * maxX + "px";
+    noBtn.style.top = Math.random() * maxY + "px";
+  });
+
+  document.getElementById("yesBtn").onclick = showImage;
+</script>
+
+</body>
+</html>
